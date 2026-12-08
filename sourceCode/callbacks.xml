@@ -118,7 +118,7 @@
         </see-also>
         <params>
             <param name="xml" type="string">
-                <description>xml ui definition (refer to simUI-widgets.htm or simUI-widgets.md for XML syntax)</description>
+                <description>xml ui definition (refer to <a href="simUI-widgets.md">simUI-widgets</a> for XML syntax)</description>
             </param>
         </params>
         <return>
