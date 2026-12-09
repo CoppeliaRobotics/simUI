@@ -23,7 +23,7 @@ void TextBrowser::parse(Widget *parent, std::map<int, Widget*>& widgets, tinyxml
 
     if(xmlutils::hasAttr(e, "html") && !xmlutils::hasAttr(e, "type"))
     {
-        sim::addLog(sim_verbosity_warnings, "attribute name 'html' is deprecated. please use 'type' instead.");
+        sim::addLog(sim_verbosity_warnings | sim_verbosity_once, "attribute name 'html' is deprecated. please use 'type' instead.");
         bool html = xmlutils::getAttrBool(e, "html", true);
         type = html ? "html" : "plain";
     }
