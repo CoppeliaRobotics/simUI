@@ -4,6 +4,7 @@
 #include "config.h"
 
 #include <vector>
+#include <array>
 #include <map>
 #include <string>
 
@@ -27,15 +28,15 @@ typedef std::map<std::string, QCPAbstractPlottable*> CurveMap;
 class Plot : public Widget
 {
 protected:
-    std::vector<int> background_color;
-    std::vector<int> axis_x_color;
-    std::vector<int> axis_y_color;
-    std::vector<int> tick_label_x_color;
-    std::vector<int> tick_label_y_color;
-    std::vector<int> label_x_color;
-    std::vector<int> label_y_color;
-    std::vector<int> grid_x_color;
-    std::vector<int> grid_y_color;
+    std::array<int, 3> background_color;
+    std::array<int, 3> axis_x_color;
+    std::array<int, 3> axis_y_color;
+    std::array<int, 3> tick_label_x_color;
+    std::array<int, 3> tick_label_y_color;
+    std::array<int, 3> label_x_color;
+    std::array<int, 3> label_y_color;
+    std::array<int, 3> grid_x_color;
+    std::array<int, 3> grid_y_color;
     std::string type;
     bool square;
     int max_buffer_size;
@@ -62,10 +63,10 @@ public:
 
     void replot(bool queue = true);
 
-    void addCurve(int type, std::string name, std::vector<int> color, int style, curve_options *opts);
-    void setCurveCommonOptions(QCPAbstractPlottable *curve, std::string name, std::vector<int> color, int style, curve_options *opts);
-    QCPGraph * addTimeCurve(std::string name, std::vector<int> color, int style, curve_options *opts);
-    QCPCurve * addXYCurve(std::string name, std::vector<int> color, int style, curve_options *opts);
+    void addCurve(int type, std::string name, std::array<int, 3> color, int style, curve_options *opts);
+    void setCurveCommonOptions(QCPAbstractPlottable *curve, std::string name, std::array<int, 3> color, int style, curve_options *opts);
+    QCPGraph * addTimeCurve(std::string name, std::array<int, 3> color, int style, curve_options *opts);
+    QCPCurve * addXYCurve(std::string name, std::array<int, 3> color, int style, curve_options *opts);
     void clearCurve(std::string name);
     void removeCurve(std::string name);
     CurveMap::iterator findCurve(std::string name);
@@ -122,4 +123,3 @@ private slots:
 };
 
 #endif // PLOT_H_INCLUDED
-

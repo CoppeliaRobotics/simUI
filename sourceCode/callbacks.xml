@@ -57,7 +57,7 @@
             </param>
         </params>
         <return>
-            <param name="result" type="table" item-type="string">
+            <param name="result" type="string[]">
                 <description>result, or empty if user clicked cancel</description>
             </param>
         </return>
@@ -68,7 +68,7 @@
             <category name="dialogs" />
         </categories>
         <params>
-            <param name="initColor" type="table" item-type="float" size="3..4" default="{1,1,1}">
+            <param name="initColor" type="float[3..4]" default="{1,1,1}">
                 <description>initial color</description>
             </param>
             <param name="title" type="string" default='"Select color"'>
@@ -82,7 +82,7 @@
             </param>
         </params>
         <return>
-            <param name="result" type="table" item-type="float" size="3" nullable="true">
+            <param name="result" type="float[]" nullable="true">
                 <description>result</description>
             </param>
         </return>
@@ -566,7 +566,7 @@
             </param>
         </params>
         <return>
-            <param name="items" type="table" item-type="string">
+            <param name="items" type="string[]">
                 <description>Array of items (strings).</description>
             </param>
         </return>
@@ -585,7 +585,7 @@
             <param name="id" type="int">
                 <description>widget id</description>
             </param>
-            <param name="items" type="table" item-type="string">
+            <param name="items" type="string[]">
                 <description>Array of items (strings).</description>
             </param>
             <param name="index" type="int">
@@ -1192,7 +1192,7 @@
             <param name="name" type="string">
                 <description>name of the curve</description>
             </param>
-            <param name="color" type="table" item-type="int" size="3">
+            <param name="color" type="int[3]">
                 <description>color of the curve, as RGB values in the 0...255 range</description>
             </param>
             <param name="style" type="int">
@@ -1222,10 +1222,10 @@
             <param name="name" type="string">
                 <description>name of the curve</description>
             </param>
-            <param name="x" type="table" item-type="double">
+            <param name="x" type="double[]">
                 <description>x values</description>
             </param>
-            <param name="y" type="table" item-type="double">
+            <param name="y" type="double[]">
                 <description>y values</description>
             </param>
         </params>
@@ -1249,13 +1249,13 @@
             <param name="name" type="string">
                 <description>name of the curve</description>
             </param>
-            <param name="t" type="table" item-type="double">
+            <param name="t" type="double[]">
                 <description>t values (i.e. the curve parameter, used also to determine how points are connected, according to natural ordering of t)</description>
             </param>
-            <param name="x" type="table" item-type="double">
+            <param name="x" type="double[]">
                 <description>x values</description>
             </param>
-            <param name="y" type="table" item-type="double">
+            <param name="y" type="double[]">
                 <description>y values</description>
             </param>
         </params>
@@ -1641,13 +1641,13 @@
             </param>
         </params>
         <return>
-            <param name="t" type="table" item-type="double">
+            <param name="t" type="double[]">
                 <description>t values (if applicable)</description>
             </param>
-            <param name="x" type="table" item-type="double">
+            <param name="x" type="double[]">
                 <description>x values</description>
             </param>
-            <param name="y" type="table" item-type="double">
+            <param name="y" type="double[]">
                 <description>y values</description>
             </param>
         </return>
@@ -2101,7 +2101,7 @@
             <param name="item_id" type="int">
                 <description>item id</description>
             </param>
-            <param name="text" type="table" item-type="string">
+            <param name="text" type="string[]">
                 <description>item text fields</description>
             </param>
             <param name="parent_id" type="int" default="0">
@@ -2132,7 +2132,7 @@
             <param name="item_id" type="int">
                 <description>item id</description>
             </param>
-            <param name="text" type="table" item-type="string">
+            <param name="text" type="string[]">
                 <description>item text fields</description>
             </param>
         </params>
@@ -2635,7 +2635,7 @@
             </param>
         </params>
         <return>
-            <param name="formatList" type="table" item-type="string">
+            <param name="formatList" type="string[]">
                 <description>list of formats, each item will be the file extension of the format</description>
             </param>
             <param name="formatListStr" type="string" nullable="true" default="nil">
@@ -2658,7 +2658,7 @@
         <params>
         </params>
         <return>
-            <param name="version" type="table" item-type="int">
+            <param name="version" type="int[]">
                 <description>version number components as an array</description>
             </param>
         </return>
@@ -2681,14 +2681,14 @@
             <param name="id" type="int">
                 <description>widget id</description>
             </param>
-            <param name="pnames" type="table" item-type="string"></param>
-            <param name="ptypes" type="table" item-type="string"></param>
-            <param name="pvalues" type="table" item-type="string"></param>
-            <param name="pflags" type="table" item-type="int"></param>
-            <param name="pdisplayk" type="table" item-type="string"></param>
-            <param name="pdisplayv" type="table" item-type="string"></param>
-            <param name="icons" type="table" item-type="int"></param>
-            <param name="descriptions" type="table" item-type="string"></param>
+            <param name="pnames" type="string[]"></param>
+            <param name="ptypes" type="string[]"></param>
+            <param name="pvalues" type="string[]"></param>
+            <param name="pflags" type="int[]"></param>
+            <param name="pdisplayk" type="string[]"></param>
+            <param name="pdisplayv" type="string[]"></param>
+            <param name="icons" type="int[]"></param>
+            <param name="descriptions" type="string[]"></param>
             <param name="suppressEvents" type="bool" default="true">
                 <description>if true, no event will be generated from this call</description>
             </param>
@@ -2704,15 +2704,15 @@
             <param name="id" type="int">
                 <description>widget id</description>
             </param>
-            <param name="rows" type="table" item-type="int"></param>
-            <param name="pnames" type="table" item-type="string"></param>
-            <param name="ptypes" type="table" item-type="string"></param>
-            <param name="pvalues" type="table" item-type="string"></param>
-            <param name="pflags" type="table" item-type="int"></param>
-            <param name="pdisplayk" type="table" item-type="string"></param>
-            <param name="pdisplayv" type="table" item-type="string"></param>
-            <param name="icons" type="table" item-type="int"></param>
-            <param name="descriptions" type="table" item-type="string"></param>
+            <param name="rows" type="int[]"></param>
+            <param name="pnames" type="string[]"></param>
+            <param name="ptypes" type="string[]"></param>
+            <param name="pvalues" type="string[]"></param>
+            <param name="pflags" type="int[]"></param>
+            <param name="pdisplayk" type="string[]"></param>
+            <param name="pdisplayv" type="string[]"></param>
+            <param name="icons" type="int[]"></param>
+            <param name="descriptions" type="string[]"></param>
             <param name="suppressEvents" type="bool" default="true">
                 <description>if true, no event will be generated from this call</description>
             </param>
@@ -2744,8 +2744,8 @@
             <param name="id" type="int">
                 <description>widget id</description>
             </param>
-            <param name="keys" type="table" item-type="string"></param>
-            <param name="titles" type="table" item-type="string"></param>
+            <param name="keys" type="string[]"></param>
+            <param name="titles" type="string[]"></param>
         </params>
         <return>
         </return>
@@ -2784,10 +2784,10 @@
             <param name="text" type="string">
                 <description>banner text</description>
             </param>
-            <param name="btnKeys" type="table" item-type="string" nullable="true" default="nil">
+            <param name="btnKeys" type="string[]" nullable="true" default="nil">
                 <description>button keys</description>
             </param>
-            <param name="btnLabels" type="table" item-type="string" nullable="true" default="nil">
+            <param name="btnLabels" type="string[]" nullable="true" default="nil">
                 <description>button labels</description>
             </param>
             <param name="callback" type="string" nullable="true" default="nil">

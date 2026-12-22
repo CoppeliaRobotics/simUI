@@ -63,6 +63,8 @@ namespace xmlutils
 
     std::vector<int> getAttrIntV(tinyxml2::XMLElement *e, std::string name, std::vector<int> defaultValue, int minLength, int maxLength, const char *sep);
 
+    std::array<int, 3> getAttrInt3(tinyxml2::XMLElement *e, std::string name, std::array<int, 3> defaultValue, const char *sep);
+
     void resetKnownAttributes();
 
     void markKnownAttribute(std::string a);
@@ -75,4 +77,3 @@ namespace xmlutils
 };
 
 #endif // XMLUTILS_H_INCLUDED
-

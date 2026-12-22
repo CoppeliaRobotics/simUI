@@ -419,6 +419,13 @@ std::vector<int> xmlutils::getAttrIntV(tinyxml2::XMLElement *e, std::string name
     }
 }
 
+std::array<int, 3> xmlutils::getAttrInt3(tinyxml2::XMLElement *e, std::string name, std::array<int, 3> defaultValue, const char *sep)
+{
+    std::vector<int> dv{defaultValue[1], defaultValue[2], defaultValue[3]};
+    std::vector<int> r = xmlutils::getAttrIntV(e, name, dv, 3, 3, sep);
+    return {r[0], r[1], r[2]};
+}
+
 namespace xmlutils { static std::vector<std::set<std::string> > knownAttributes; };
 
 void xmlutils::resetKnownAttributes()
@@ -466,4 +473,3 @@ std::string xmlutils::elementToString(tinyxml2::XMLElement *element)
     ss << printer.CStr();
     return ss.str();
 }
-

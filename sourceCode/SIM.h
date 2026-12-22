@@ -157,7 +157,7 @@ signals:
 
 #if WIDGET_PLOT
     void replot(Plot *plot);
-    void addCurve(Plot *plot, int type, std::string name, std::vector<int> color, int style, curve_options *opts);
+    void addCurve(Plot *plot, int type, std::string name, std::array<int, 3> color, int style, curve_options *opts);
     void addCurveTimePoints(Plot *plot, std::string name, std::vector<double> x, std::vector<double> y);
     void addCurveXYPoints(Plot *plot, std::string name, std::vector<double> t, std::vector<double> x, std::vector<double> y);
     void clearCurve(Plot *plot, std::string name);
@@ -254,4 +254,3 @@ signals:
 };
 
 #endif // UIFUNCTIONS_H_INCLUDED
-

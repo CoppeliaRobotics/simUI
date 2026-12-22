@@ -910,7 +910,7 @@ void UI::onReplot(Plot *plot)
     plot->replot(true);
 }
 
-void UI::onAddCurve(Plot *plot, int type, std::string name, std::vector<int> color, int style, curve_options *opts)
+void UI::onAddCurve(Plot *plot, int type, std::string name, std::array<int, 3> color, int style, curve_options *opts)
 {
     plot->addCurve(type, name, color, style, opts);
 }

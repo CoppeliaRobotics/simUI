@@ -19,7 +19,7 @@ Plot::~Plot()
 {
 }
 
-static bool isValidColor(const std::vector<int>& c)
+static bool isValidColor(const std::array<int, 3>& c)
 {
     for(int i = 0; i < 3; i++)
         if(c[i] < 0 || c[i] > 255)
@@ -27,7 +27,7 @@ static bool isValidColor(const std::vector<int>& c)
     return true;
 }
 
-static QColor toQColor(const std::vector<int>& c)
+static QColor toQColor(const std::array<int, 3>& c)
 {
     return QColor(c[0], c[1], c[2]);
 }
@@ -36,25 +36,25 @@ void Plot::parse(Widget *parent, std::map<int, Widget*>& widgets, tinyxml2::XMLE
 {
     Widget::parse(parent, widgets, e);
 
-    background_color = xmlutils::getAttrIntV(e, "background-color", "-1,-1,-1", 3, 3, ",");
+    background_color = xmlutils::getAttrInt3(e, "background-color", {-1,-1,-1}, ",");
 
-    std::vector<int> foreground_color = xmlutils::getAttrIntV(e, "foreground-color", "-1,-1,-1", 3, 3, ",");
+    std::array<int, 3> foreground_color = xmlutils::getAttrInt3(e, "foreground-color", {-1,-1,-1}, ",");
 
-    std::vector<int> axis_color = xmlutils::getAttrIntV(e, "axis-color", foreground_color, 3, 3, ",");
-    axis_x_color = xmlutils::getAttrIntV(e, "axis-x-color", axis_color, 3, 3, ",");
-    axis_y_color = xmlutils::getAttrIntV(e, "axis-y-color", axis_color, 3, 3, ",");
+    std::array<int, 3> axis_color = xmlutils::getAttrInt3(e, "axis-color", foreground_color, ",");
+    axis_x_color = xmlutils::getAttrInt3(e, "axis-x-color", axis_color, ",");
+    axis_y_color = xmlutils::getAttrInt3(e, "axis-y-color", axis_color, ",");
 
-    std::vector<int> label_color = xmlutils::getAttrIntV(e, "label-color", foreground_color, 3, 3, ",");
-    label_x_color = xmlutils::getAttrIntV(e, "label-x-color", label_color, 3, 3, ",");
-    label_y_color = xmlutils::getAttrIntV(e, "label-y-color", label_color, 3, 3, ",");
+    std::array<int, 3> label_color = xmlutils::getAttrInt3(e, "label-color", foreground_color, ",");
+    label_x_color = xmlutils::getAttrInt3(e, "label-x-color", label_color, ",");
+    label_y_color = xmlutils::getAttrInt3(e, "label-y-color", label_color, ",");
 
-    std::vector<int> grid_color = xmlutils::getAttrIntV(e, "grid-color", foreground_color, 3, 3, ",");
-    grid_x_color = xmlutils::getAttrIntV(e, "grid-x-color", grid_color, 3, 3, ",");
-    grid_y_color = xmlutils::getAttrIntV(e, "grid-y-color", grid_color, 3, 3, ",");
+    std::array<int, 3> grid_color = xmlutils::getAttrInt3(e, "grid-color", foreground_color, ",");
+    grid_x_color = xmlutils::getAttrInt3(e, "grid-x-color", grid_color, ",");
+    grid_y_color = xmlutils::getAttrInt3(e, "grid-y-color", grid_color, ",");
 
-    std::vector<int> tick_label_color = xmlutils::getAttrIntV(e, "tick-label-color", foreground_color, 3, 3, ",");
-    tick_label_x_color = xmlutils::getAttrIntV(e, "tick-label-x-color", tick_label_color, 3, 3, ",");
-    tick_label_y_color = xmlutils::getAttrIntV(e, "tick-label-y-color", tick_label_color, 3, 3, ",");
+    std::array<int, 3> tick_label_color = xmlutils::getAttrInt3(e, "tick-label-color", foreground_color, ",");
+    tick_label_x_color = xmlutils::getAttrInt3(e, "tick-label-x-color", tick_label_color, ",");
+    tick_label_y_color = xmlutils::getAttrInt3(e, "tick-label-y-color", tick_label_color, ",");
 
     type = xmlutils::getAttrStr(e, "type", "time");
     if(type == "time") ;
@@ -228,7 +228,7 @@ void Plot::replot(bool queue)
         qplot()->replot();
 }
 
-void Plot::addCurve(int type, std::string name, std::vector<int> color, int style, curve_options *opts)
+void Plot::addCurve(int type, std::string name, std::array<int, 3> color, int style, curve_options *opts)
 {
     curveNameMustNotExist(name);
 
@@ -249,7 +249,7 @@ void Plot::addCurve(int type, std::string name, std::vector<int> color, int styl
     setCurveCommonOptions(curve, name, color, style, opts);
 }
 
-void Plot::setCurveCommonOptions(QCPAbstractPlottable *curve, std::string name, std::vector<int> color, int style, curve_options *opts)
+void Plot::setCurveCommonOptions(QCPAbstractPlottable *curve, std::string name, std::array<int, 3> color, int style, curve_options *opts)
 {
     curveByName_[name] = curve;
 
@@ -279,7 +279,7 @@ void Plot::setCurveCommonOptions(QCPAbstractPlottable *curve, std::string name, 
         curve->addToLegend(qplot()->legend);
 }
 
-QCPGraph * Plot::addTimeCurve(std::string name, std::vector<int> color, int style, curve_options *opts)
+QCPGraph * Plot::addTimeCurve(std::string name, std::array<int, 3> color, int style, curve_options *opts)
 {
     QCPGraph *curve = new QCPGraph(qplot()->xAxis, qplot()->yAxis);
 
@@ -321,7 +321,7 @@ QCPGraph * Plot::addTimeCurve(std::string name, std::vector<int> color, int styl
     return curve;
 }
 
-QCPCurve * Plot::addXYCurve(std::string name, std::vector<int> color, int style, curve_options *opts)
+QCPCurve * Plot::addXYCurve(std::string name, std::array<int, 3> color, int style, curve_options *opts)
 {
     QCPCurve *curve = new QCPCurve(qplot()->xAxis, qplot()->yAxis);
 
@@ -687,4 +687,3 @@ void MyCustomPlot::onMouseMove(QMouseEvent *event)
         i.second->trace(event->pos());
     }
 }
-
