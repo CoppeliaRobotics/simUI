@@ -1092,10 +1092,10 @@
     </enum>
     <enum name="curve_type" item-prefix="curve_type_" base="20400">
         <item name="time">
-            <description>a curve with an X-simple domain, i.e. <em>y = f(x)</em></description>
+            <description>a curve with an X-simple domain, i.e. $y = f(x)$</description>
         </item>
         <item name="xy">
-            <description>a parametric curve, i.e. <em>x = f<sub>x</sub>(t), y = f<sub>y</sub>(t)</em></description>
+            <description>a parametric curve, i.e. $x = f_x(t)$, $y = f_y(t)$</description>
         </item>
     </enum>
     <enum name="curve_style" item-prefix="curve_style_" base="22400">
