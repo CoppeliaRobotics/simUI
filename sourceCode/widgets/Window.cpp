@@ -107,7 +107,7 @@ public:
     virtual ~QDialog2()
     {
         // XXX: `delete window->proxy;` would indirectly delete also `window`!
-        // therefor the next line (`window->proxy = NULL`) would be an use after free
+        // therefore the next line (`window->proxy = NULL`) would be a use after free
         auto tmp = window->proxy;
         window->proxy = NULL;
         delete tmp;

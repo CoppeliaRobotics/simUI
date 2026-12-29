@@ -230,7 +230,7 @@
         </return>
     </command>
     <command name="getEditValue">
-        <description>Get the value of a edit widget.</description>
+        <description>Get the value of an edit widget.</description>
         <categories>
             <category name="edit" />
         </categories>
@@ -251,7 +251,7 @@
         </return>
     </command>
     <command name="setEditValue">
-        <description>Set the value of a edit widget.</description>
+        <description>Set the value of an edit widget.</description>
         <categories>
             <category name="edit" />
         </categories>
@@ -869,7 +869,7 @@
                 <description>ui handle</description>
             </param>
             <param name="id" type="int">
-                <description>id of a image widget</description>
+                <description>id of an image widget</description>
             </param>
             <param name="data" type="buffer">
                 <description>image byte data</description>
@@ -2049,7 +2049,7 @@
         </return>
     </command>
     <command name="setProgress">
-        <description>Chnge the value of a progressbar widget.</description>
+        <description>Change the value of a progressbar widget.</description>
         <categories>
             <category name="progressbar" />
         </categories>

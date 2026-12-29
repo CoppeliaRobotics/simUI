@@ -136,13 +136,13 @@ void parseNodes(tinyxml2::XMLElement *e, std::vector<Node> &nodes)
                 }
                 catch(std::exception &ex)
                 {
-                    throw std::runtime_error("invalid value for paramater 'id'. mmust be a positive integer.");
+                    throw std::runtime_error("invalid value for parameter 'id'. must be a positive integer.");
                 }
             }
             else if(attr == "enabled")
             {
                 if(attrValue != "true" && attrValue != "false")
-                    throw std::runtime_error("invalid value for paramater 'enabled'. mmust be 'true' or 'false'.");
+                    throw std::runtime_error("invalid value for parameter 'enabled'. must be 'true' or 'false'.");
                 node.enabled = attrValue == "true";
             }
             else
